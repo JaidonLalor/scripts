@@ -9,7 +9,7 @@ clear)
   echo "desktop cleared"
   ;;
 split)
-  dated_dir=~/Workspace/documentation/"desktop $(date +%y-%m-%d)"
+  dated_dir=~/Workspace/documentation/"desktop $(date +%Y-%m-%d)"
   mv "$current_dir" "$dated_dir"
   mkdir -p "$current_dir"
   echo "desktop directory split"
