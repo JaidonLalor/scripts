@@ -1,0 +1,34 @@
+#!/bin/bash
+
+current_dir=~/Workspace/documentation/"desktop (current)"
+
+case "$1" in
+clear)
+  mkdir -p "$current_dir"
+  mv ~/Desktop/* "$current_dir"/
+  echo "desktop cleared"
+  ;;
+split)
+  dated_dir=~/Workspace/documentation/"desktop $(date +%y-%m-%d)"
+  mv "$current_dir" "$dated_dir"
+  mkdir -p "$current_dir"
+  echo "desktop directory split"
+  ;;
+cron)
+  if [ "$2" = "on" ]; then
+    (
+      crontab -l 2>/dev/null | grep -v "desktop clear"
+      echo "0 0 * * * $HOME/scripts/desktop clear"
+    ) | crontab -
+    echo "Cron enabled: desktop will clear at midnight daily"
+  elif [ "$2" = "off" ]; then
+    crontab -l 2>/dev/null | grep -v "desktop clear" | crontab -
+    echo "Cron disabled"
+  else
+    echo "Usage: desktop cron (on|off)"
+  fi
+  ;;
+*)
+  echo "Usage: desktop (clear|split|cron)"
+  ;;
+esac
